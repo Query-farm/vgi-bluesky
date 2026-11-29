@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.1 (2026-11-29)
+
+- Container image for Orchard hosting: `ghcr.io/query-farm/vgi-bluesky:0.5.1` (also `:X.Y` and `:latest`),
+  multi-arch (amd64 + arm64), cosign-signed. One image serves HTTP on `$PORT` by default
+  (`docker run IMAGE`) and stdio (`docker run -i IMAGE stdio`); it runs as an unprivileged user
+  with a writable home. Published by the new tag-driven `docker-publish.yml` workflow, which
+  reuses the tag commit's passing CI run; `ci.yml` is now callable (`workflow_call`).
+
 ## 0.5.0 (2026-11-25)
 
 - Speaks VGI protocol 3.4: require vgi-python `>=0.55.2,<0.56`; uv.lock re-locked. This release
